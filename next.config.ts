@@ -25,6 +25,9 @@ const nextConfig: NextConfig = {
       { source: "/app", destination: "https://clvm-52c33.web.app/app/" },
       { source: "/app/:path*", destination: "https://clvm-52c33.web.app/app/:path*" },
       // Signature en ligne des accords de confidentialité (page cachée) : servie par Firebase Hosting.
+      // Adresse à partager : clvm.productions/cdc (les fichiers de la page restent sous /contrat-confidentialite).
+      { source: "/cdc", destination: "https://clvm-contrats.web.app/contrat-confidentialite/" },
+      { source: "/cdc/:path*", destination: "https://clvm-contrats.web.app/contrat-confidentialite/:path*" },
       { source: "/contrat-confidentialite", destination: "https://clvm-contrats.web.app/contrat-confidentialite/" },
       { source: "/contrat-confidentialite/:path*", destination: "https://clvm-contrats.web.app/contrat-confidentialite/:path*" },
     ];

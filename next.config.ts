@@ -24,6 +24,9 @@ const nextConfig: NextConfig = {
       // Interface web de l'app CLVM (page cachée, sans lien sur le site) : servie par Firebase Hosting.
       { source: "/app", destination: "https://clvm-52c33.web.app/app/" },
       { source: "/app/:path*", destination: "https://clvm-52c33.web.app/app/:path*" },
+      // Signature en ligne des accords de confidentialité (page cachée) : servie par Firebase Hosting.
+      { source: "/contrat-confidentialite", destination: "https://clvm-contrats.web.app/contrat-confidentialite/" },
+      { source: "/contrat-confidentialite/:path*", destination: "https://clvm-contrats.web.app/contrat-confidentialite/:path*" },
     ];
   },
   images: {

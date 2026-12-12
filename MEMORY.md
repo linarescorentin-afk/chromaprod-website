@@ -4,7 +4,7 @@
 > Chaque agent le **lit au début** de chaque session et le **met à jour à la fin** de chaque travail.
 > Règles d'écriture : voir `AGENTS.md`.
 
-_Dernière mise à jour : 2026-11-25 — par Gemini_
+_Dernière mise à jour : 2026-12-12 — par Claude_
 
 ---
 
@@ -47,6 +47,8 @@ _Dernière mise à jour : 2026-11-25 — par Gemini_
 - 2026-10-21 — Optimisation automatique des miniatures vidéo à la récupération Sanity (`getVideo.ts` via `urlForTex(..., { w: 1200, q: 75 })`) et désactivation du `<Canvas>` 3D WebGL sur mobile (`windowWidth < 1024`) pour éviter la surchauffe batterie/GPU.
 - 2026-10-21 — Route handler proxy edge `/api/proxy-image` + `CanvasErrorBoundary` pour Three.js — élimine tout blocage CORS sur les domaines d'aperçu Vercel et protège l'application de tout crash WebGL.
 
+- 2026-12-12 — Pages cachées servies par Firebase (projet `clvm-52c33`) via rewrites dans `next.config.ts` : `/app` → site Hosting `clvm-52c33`, `/cdc` (adresse à partager) et `/contrat-confidentialite` (fichiers de la page) → site Hosting `clvm-contrats`. Le code de la signature d'accords vit hors de ce dépôt (`~/Documents/Contrat de confidentialité/signature-en-ligne`), page en français seulement (outil interne, non indexé).
+
 ## 5. Points d'attention / à faire
 
 <!-- Ce qui reste ouvert. Retirer la ligne quand c'est réglé. -->
@@ -58,6 +60,11 @@ _Dernière mise à jour : 2026-11-25 — par Gemini_
 ## 6. Journal des sessions
 
 <!-- Le plus récent EN HAUT. Format : ### AAAA-MM-JJ — Agent — titre court, puis 2 à 5 puces (fait / fichiers / reste à faire). -->
+
+### 2026-12-12 — Claude — Page cachée /contrat-confidentialite (signature d'accords)
+- Ajout de rewrites `/cdc` et `/contrat-confidentialite` dans `next.config.ts` vers `https://clvm-contrats.web.app/contrat-confidentialite/` (Firebase Hosting + fonction `contratsApi`, projet `clvm-52c33`).
+- Branche `feat/contrat-confidentialite` poussée et PR ouverte à la demande de Corentin (« publie à clvm.productions/cdc »).
+- Reste : fusion dans `main` pour mise en ligne.
 
 ### 2026-11-25 — Gemini — Mise à jour du numéro de téléphone (+33 6 72 33 33 44) & fix police Turbopack
 - **Téléphone officiel mis à jour** : Remplacement de l'ancien numéro canadien par le numéro français `+33 6 72 33 33 44` (lien cliquable `tel:+33672333344`) sur `/contact` et dans les données structurées SEO JSON-LD (`telephone`).
